@@ -25,12 +25,16 @@ input,select,textarea{font-size:16px!important;width:100%;min-height:44px;paddin
 </head>
 <body>
 <style>
-.hero{background:var(--hero);color:#fff;padding:14px 0 24px}.hero button{background:#ffffff22;color:#fff}.hero .mute{color:#a9a7a2}
-.days{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.days b{font-size:18px;font-weight:600}
-.left{font-size:92px;letter-spacing:-1px}.road{height:34px;border-radius:6px;background:#0b0c0d;position:relative;margin:14px 0 6px;overflow:hidden}
-.road i{position:absolute;inset:0 auto 0 0;background:#e5402f}.road::after{content:"";position:absolute;inset:15px 0;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 34px)}
-.mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.mac .num{font-size:24px}.mac div div{height:6px;background:#ffffff33;border-radius:3px;overflow:hidden}.mac i{display:block;height:100%;background:#fff}
-.hero select{background:#ffffff1c;border-color:#ffffff55;color:#fff}.hero option{color:#111}
+#v-dag .hd{background:#1b1d20;padding:6px 0 20px}.days{display:flex;align-items:center;justify-content:space-between}.days b{font-size:17px;font-weight:600}.days button{background:none;width:44px;padding:0;display:grid;place-items:center}.days button:first-child{margin-left:-12px}.days button:last-child{margin-right:-12px}.days button:disabled{opacity:.25}
+.sm{display:flex;align-items:flex-end;gap:12px;margin-top:10px}.sm .num{font-size:60px;line-height:.8}.sm span{color:var(--mute);font-size:15px;line-height:1.3}.sm b{display:block;color:var(--ink);font-weight:600;font-size:17px}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}.m3 span{color:var(--mute);font-size:14px;display:block}.m3 .num{font-size:32px;margin:3px 0 7px}.m3 .num small{font:400 14px Barlow,sans-serif;color:var(--mute)}
+.mb{height:10px;background:#33363b;position:relative;border-radius:2px;overflow:hidden;margin-bottom:5px}.mb i{position:absolute;inset:0 auto 0 0}.mb i+i{background-image:repeating-linear-gradient(115deg,#0007 0 3px,transparent 3px 7px)}.mb u{position:absolute;inset:0 auto;width:3px;margin-left:-1px;background:var(--ink)}
+.dt{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:18px;padding-top:6px}.dt label{color:var(--mute);font-size:15px}.dt select{border:0;background:none;padding:0;text-align:right;text-align-last:right;font-weight:500;flex:1}.dt option{color:#111;background:#fff}
+.pan{background:#1d1f22;border-radius:6px;padding:14px}.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:5px;font-weight:600;background:#2c2f34;cursor:pointer;padding:8px}.big svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.big.on{background:var(--acc);color:#fff}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:none;border-top:1px solid var(--line);border-radius:0;padding:12px 0;align-items:center}.mr b{font-weight:600}.mr .num{font-size:28px;grid-row:span 2}.mr .num small{font:400 14px Barlow,sans-serif;color:var(--mute)}.mr>span{color:var(--mute);font-size:14px;font-weight:400}.mr em{font-style:normal;white-space:nowrap;margin-right:10px}.mr em i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.pick>:empty,.pick>.row:not(:has(>:not([hidden]))){display:none}
+.fx{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line)}.fx .mr{border:0;flex:1}.fx>button{flex:none}.fx .pl{width:48px;height:48px;padding:0;font-size:26px;background:var(--acc);color:#fff;line-height:1}
+
 nav{padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 12px));position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav button{font-kerning:none;font:600 clamp(15px,4.2vw,18px) 'Barlow Condensed','Arial Narrow',sans-serif;background:none;border-radius:0;min-height:60px;padding:4px;color:var(--mute);border-top:3px solid transparent}nav button[aria-current=page]{color:var(--ink);border-color:var(--acc);font-weight:600}
 </style>
@@ -62,21 +66,20 @@ svg.ln{display:block;width:100%;height:210px;touch-action:pan-y}svg.ln text{fill
 <section><div class="h2"><h2>Trening siste 8 uker</h2><button data-go="prog">Mer</button></div><div class="key"><span><i style="background:var(--blue)"></i>Sykkel</span><span><i style="background:var(--sand)"></i>Styrke</span><span><i style="background:var(--grey)"></i>Annet</span></div><div class="out" id="h-to"></div><div class="cols" id="h-tc"></div></section>
 </div></main>
 <main id="v-dag" hidden>
-<div class="hero"><div class="in">
-<div class="days"><button id="prev" aria-label="Forrige dag">‹</button><b id="dname"></b><button id="next" aria-label="Neste dag">›</button></div>
-<div class="num left" id="left">–</div><div id="leftt" class="mute"></div>
-<div class="road"><i id="roadi" style="width:0"></i></div>
-<div class="mac" id="mac"></div>
-<label for="dtype" class="mute" style="display:block;margin:16px 0 4px">Dagtype</label><select id="dtype"></select>
+<div class="hd"><div class="in">
+<div class="days"><button id="prev" aria-label="Forrige dag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 4l-8 8 8 8"/></svg></button><b id="dname"></b><button id="next" aria-label="Neste dag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<div class="sm"><div class="num" id="left">–</div><span id="leftt"></span></div>
+<div class="m3" id="mac"></div>
+<div class="dt"><label for="dtype">Dagtype</label><select id="dtype"></select></div>
 </div></div>
 <div class="in">
 <section><h2>Registrer mat</h2>
-<style>.pick{display:grid;gap:10px}.pick label.file{display:grid;place-items:center;min-height:88px;border:2px dashed var(--grey);border-radius:10px;cursor:pointer;font-weight:600;text-align:center;padding:10px}.pick input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.pick label.file:focus-within{outline:3px solid var(--acc)}#thumbs{display:flex;gap:8px}#thumbs img{height:84px;border-radius:4px}
+<style>.pick{display:grid;gap:10px}.pick input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.pick label.file:focus-within{outline:3px solid var(--acc)}#thumbs{display:flex;gap:8px}#thumbs img{height:84px;border-radius:4px}
 .it{border-top:1px solid var(--line);padding:12px 0}.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.g5 label{font-size:13px;color:var(--mute)}.g5 input{padding:6px;color:var(--ink)}.nm{display:flex;gap:8px}</style>
-<div class="pick"><label class="file" for="photo"><span id="phl">Ta bilde eller velg fra kamerarullen</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<div class="pick pan"><div class="two2"><label class="file big on" for="photo"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phl">Bilde</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><button class="big" id="man"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Skriv makroer</button></div>
 <div id="thumbs"></div>
-<textarea id="desc" rows="2" placeholder="Tillegg eller bare tekst: «200 g kylling, 150 g kokt ris»" aria-label="Beskrivelse av måltidet"></textarea>
-<div class="row"><button class="go" id="ana">Analyser</button><button id="stop" hidden>Stopp</button><button id="man">Skriv inn selv</button></div>
+<textarea id="desc" rows="2" placeholder="Eller beskriv: 200 g kylling, 150 g kokt ris" aria-label="Beskrivelse av måltidet"></textarea>
+<div class="row"><button class="go" id="ana" style="flex:1" hidden>Analyser</button><button id="stop" hidden>Stopp</button></div>
 <div id="amsg" class="mute" role="status"></div></div>
 <div id="rev"></div></section>
 <section><h2>Faste ting</h2><div id="quick"></div></section>
@@ -147,16 +150,17 @@ const mt=m=>`${nf(m.kcal)} kcal · P ${nf(m.p)} · K ${nf(m.c)} · F ${nf(m.f)}`
 const status=p=>{if(!acts)return'';const a=acts.filter(x=>x.date===p.date&&x.sp===p.sp),m=a.reduce((s,x)=>s+x.min,0),w=dur(p.name);if(m>=(w?w*.8:15))return'Gjennomført';if(m>=10)return'Delvis';return p.date<today()?'Ikke gjennomført':''};
 
 /* ---------- visning ---------- */
+const mbar=(a,b,c)=>{const m=Math.max(a,b,1);return`<i style="width:${Math.min(a,b)/m*100}%;background:var(--${c})"></i>${a>b?`<i style="left:${b/m*100}%;width:${(a-b)/m*100}%;background-color:var(--${c})"></i><u style="left:${b/m*100}%"></u>`:''}`};
+const mpk=m=>[['red','P',m.p],['sand','K',m.c],['blue','F',m.f]].map(([c,n,v])=>`<em><i style="background:var(--${c})"></i>${n} ${nf(v)}</em>`).join('');
 function rDay(){
  const t=target(day),l=meals.filter(m=>m.date===day),s=sumM(l),r=Math.round(t.k-s.k);
  $('dname').textContent=(day===today()?'I dag, ':'')+fd(day);$('next').disabled=day>=today();$('prev').disabled=diff(today(),day)>=30;
- $('left').textContent=nf(Math.abs(r));$('leftt').textContent=(r<0?'kcal over rammen på ':'kcal igjen av ')+nf(t.k)+' · spist '+nf(s.k);
- $('roadi').style.width=Math.min(100,s.k/t.k*100)+'%';
- $('mac').innerHTML=[['Protein',s.p,t.p],['Karbo',s.c,t.c],['Fett',s.f,t.f]].map(([n,a,b])=>`<div><span class="mute">${n}</span><p class="num" style="margin:2px 0 6px">${nf(a)}<small style="font-size:16px"> / ${nf(b)} g</small></p><div><i style="width:${Math.min(100,b?a/b*100:0)}%"></i></div></div>`).join('');
+$('left').textContent=nf(Math.abs(r));$('leftt').innerHTML=`<b>kcal ${r<0?'over':'igjen'}</b>${nf(s.k)} av ${nf(t.k)}`;
+ $('mac').innerHTML=[['Protein',s.p,t.p,'red'],['Karbo',s.c,t.c,'sand'],['Fett',s.f,t.f,'blue']].map(([n,a,b,c])=>{const d=Math.round(b)-Math.round(a);return`<div><span>${n}</span><div class="num">${nf(a)} <small>av ${nf(b)}</small></div><div class="mb">${mbar(a,b,c)}</div><span>${d>0?nf(d)+' g igjen':d<0?nf(-d)+' g over':'I mål'}</span></div>`}).join('');
  const au=S.types.find(x=>x.id===autoType(day));
  $('dtype').innerHTML=`<option value="">Auto: ${esc(au?.n)}, ${nf((au?.k||0)-cut())} kcal</option>`+S.types.map(x=>`<option value="${x.id}">${esc(x.n)}, ${nf(x.k-cut())} kcal</option>`).join('');$('dtype').value=days[day]?.type||'';
- $('quick').innerHTML=fixed.length?fixed.map(f=>`<div class="li"><span><b>${esc(f.navn)}</b><br><span class="mute">${nf(f.m)} ${esc(f.e)} · ${mt(f)}</span></span><button data-half="${esc(f.id)}" aria-label="Legg til en halv ${esc(f.navn)}">½</button><button data-one="${esc(f.id)}" aria-label="Legg til ${esc(f.navn)}">Legg til</button></div>`).join(''):'<p>Ingen faste matvarer ennå.</p><button id="goFix">Legg inn den første</button>';
- $('log').innerHTML=l.length?l.map(m=>`<div class="li"><span><b>${esc(m.navn)}</b><br><span class="mute">${m.m?nf(m.m,m.m%1?1:0)+' '+esc(m.e)+' · ':''}${mt(m)}</span></span><button data-ed="${esc(m.id)}">Endre</button></div>`).join('')+`<div class="li"><b>Totalt</b><b>${mt({kcal:s.k,...s})}</b></div>`:'<p class="mute">Ingenting registrert denne dagen.</p>';
+ $('quick').innerHTML=fixed.length?fixed.map(f=>`<div class="fx"><div class="mr"><b>${esc(f.navn)}</b><div class="num">${nf(f.kcal)}</div><span>${nf(f.m)} ${esc(f.e)} &nbsp; ${mpk(f)}</span></div><button data-half="${esc(f.id)}" aria-label="Legg til en halv ${esc(f.navn)}">½</button><button class="pl" data-one="${esc(f.id)}" aria-label="Legg til ${esc(f.navn)}">+</button></div>`).join(''):'<p class="mute">Legg inn det du spiser ofte, så registrerer du det med ett trykk.</p><button id="goFix">Ny fast matvare</button>';
+ $('log').innerHTML=l.length?l.map(m=>`<button class="mr" data-ed="${esc(m.id)}" aria-label="Endre ${esc(m.navn)}"><b>${esc(m.navn)}</b><div class="num">${nf(m.kcal)} <small>kcal</small></div><span>${m.m?nf(m.m,m.m%1?1:0)+' '+esc(m.e)+' &nbsp; ':''}${mpk(m)}</span></button>`).join('')+'<p class="mute" style="margin-top:8px">Trykk på en vare for å endre eller slette.</p>':'<p class="mute">Ingenting registrert denne dagen.</p>';
  const b=days[day]?.back;$('back').innerHTML=['Fin','Støl','Vondt'].map(x=>`<button data-b="${x}" aria-pressed="${b===x}" ${b===x?'class="go"':''}>${x}</button>`).join('');
  let n=0;for(let i=0;i<7;i++){const x=days[add(day,-i)]?.back;if(x&&x!=='Fin')n++}
  $('backt').textContent=n>1?`Ømhet logget ${n} av siste 7 dager. Senk belastningen før du endrer noe annet.`:'';
@@ -278,7 +282,9 @@ const dsum=()=>{if(draft.length){const s=sumM(draft);$('dsum').textContent=mt({k
 $('rev').addEventListener('input',e=>{const{i,k}=e.target.dataset;if(i==null)return;const x=draft[i];if(k==='navn')x.navn=e.target.value;else if(k==='m'){const m=num(e.target.value);if(m){Object.assign(x,scale(x,m));for(const q of['kcal','p','c','f'])$(`r${i}-${q}`).value=String(Math.round(x[q]*10)/10).replace('.',',')}}else x[k]=num(e.target.value);dsum()});
 $('rev').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm){draft.splice(+b.dataset.rm,1);rDraft()}else if(b.dataset.fav){if(await save(()=>col('fixed').add(clean(draft[+b.dataset.fav]))))toast('Lagret som fast matvare')}else if(b.id==='no')reset();else if(b.id==='ok'){b.disabled=true;if(await eat(draft))reset();else b.disabled=false}});
 function reset(){draft=[];files=[];$('photo').value='';$('desc').value='';thumbs();$('amsg').textContent='';rDraft()}
-function thumbs(){$('thumbs').querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));$('thumbs').replaceChildren(...files.map(f=>{const i=new Image;i.src=URL.createObjectURL(f);i.alt='Valgt matbilde';return i}));$('phl').textContent=files.length?'Bytt bilde':'Ta bilde eller velg fra kamerarullen'}
+function thumbs(){$('thumbs').querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));$('thumbs').replaceChildren(...files.map(f=>{const i=new Image;i.src=URL.createObjectURL(f);i.alt='Valgt matbilde';return i}));$('phl').textContent=files.length?'Bytt bilde':'Bilde';ready()}
+function ready(){const y=files.length>0||!!$('desc').value.trim();$('ana').hidden=!y;$('photo').parentNode.classList.toggle('on',!y)}
+$('desc').addEventListener('input',ready);
 $('photo').onchange=()=>{files=[...$('photo').files].slice(0,3);thumbs()};
 async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82).split(',')[1]}catch{throw{code:'bilde',message:'Bildet kunne ikke leses. Prøv et annet bilde.'}}finally{URL.revokeObjectURL(u)}}
 $('ana').onclick=async()=>{const t=$('desc').value.trim();if(!files.length&&!t){$('amsg').textContent='Velg et bilde eller beskriv måltidet først.';return}
@@ -295,7 +301,7 @@ document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');b&&
 $('prev').onclick=()=>{day=add(day,-1);rDay()};$('next').onclick=()=>{day=add(day,1);rDay()};
 $('dtype').onchange=()=>setDay(day,{type:$('dtype').value});$('back').onclick=e=>{const b=e.target.dataset.b;b&&setDay(day,{back:days[day]?.back===b?'':b})};
 $('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='goFix')return edit('fix');const f=fixed.find(x=>x.id===(b.dataset.one||b.dataset.half));f&&eat([b.dataset.half?scale(f,f.m/2):f])};
-$('log').onclick=e=>{const m=meals.find(x=>x.id===e.target.dataset.ed);m&&edit('meal',m)};$('fixl').onclick=e=>{const f=fixed.find(x=>x.id===e.target.dataset.fx);f&&edit('fix',f)};$('fixn').onclick=()=>edit('fix');
+$('log').onclick=e=>{const m=meals.find(x=>x.id===e.target.closest('[data-ed]')?.dataset.ed);m&&edit('meal',m)};$('fixl').onclick=e=>{const f=fixed.find(x=>x.id===e.target.dataset.fx);f&&edit('fix',f)};$('fixn').onclick=()=>edit('fix');
 let pe=null;const pedit=p=>{pe=p;$('pt').textContent=p?'Endre økt':'Ny økt';$('p-n').value=p?.name||'';$('p-d').value=p?.date||today();$('p-s').value=p?.sp||'w';$('p-t').value=p?.notat||'';$('ps').hidden=!p;$('pdlg').showModal()};
 $('pn').onclick=()=>pedit(null);$('plan').onclick=e=>{const p=plan.find(x=>x.id===e.target.dataset.pl);p&&pedit(p)};$('px').onclick=()=>$('pdlg').close();$('ix').onclick=()=>$('idlg').close();$('pi').onclick=()=>{$('im').textContent='';$('idlg').showModal()};
 $('pf').onsubmit=async e=>{e.preventDefault();if(await save(()=>col('plan').doc(pe?.id).set({date:$('p-d').value,name:$('p-n').value.trim(),sp:$('p-s').value,notat:$('p-t').value.trim()})))$('pdlg').close()};
