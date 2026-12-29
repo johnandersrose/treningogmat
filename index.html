@@ -5,20 +5,19 @@
 <title>Trening og mat</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com">
-<meta name="theme-color" content="#164a78"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Trening og mat">
+<meta name="theme-color" content="#1d1f22"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Trening og mat">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;1,700;1,800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101716);--soft:light-dark(#eef2f3,#1b2523);--ink:light-dark(#14201e,#eef3f1);--mute:light-dark(#54625f,#a5b3af);--line:light-dark(#d3dbdc,#33403d);--hero:light-dark(#164a78,#11304b);--acc:light-dark(#c2410c,#e8703a);--blue:light-dark(#2563a8,#4b8fd6);--grey:light-dark(#8a9693,#74827e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#151618;--soft:#24262a;--ink:#f4f2ee;--mute:#a9a7a2;--line:#36393e;--hero:#1d1f22;--acc:#d62f22;--red:#e5402f;--sand:#bd9128;--blue:#3f8edb;--grey:#7d8086}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-h1,h2,.num{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}
-h1{font-size:32px}h2{font-size:24px;margin-bottom:12px}h3{font-size:16px;font-weight:600;margin:18px 0 6px}p{margin:0 0 10px}
+h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1;margin:0}
+h1{font-size:42px}h2{font-size:28px;margin-bottom:12px}h3{font-size:16px;font-weight:600;margin:18px 0 6px}p{margin:0 0 10px}
 .in{max-width:760px;margin:0 auto;padding:0 16px}section{padding:26px 0 0}.mute{color:var(--mute);font-size:14px}
-button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:var(--soft);cursor:pointer;font-weight:500}
-button.go{background:var(--acc);color:light-dark(#fff,#14100c);font-weight:600}button:disabled{opacity:.5}
-input,select,textarea{font-size:16px!important;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:4px;padding:8px 16px;background:var(--soft);cursor:pointer;font-weight:500}
+button.go{background:var(--acc);color:#fff;font-weight:600}button:disabled{opacity:.5}
+input,select,textarea{font-size:16px!important;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.li>:first-child{flex:1}.li b{font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -26,19 +25,42 @@ input,select,textarea{font-size:16px!important;width:100%;min-height:44px;paddin
 </head>
 <body>
 <style>
-.hero{background:var(--hero);color:#fff;padding:14px 0 24px}.hero button{background:#ffffff22;color:#fff}.hero .mute{color:#d5e2ee}
+.hero{background:var(--hero);color:#fff;padding:14px 0 24px}.hero button{background:#ffffff22;color:#fff}.hero .mute{color:#a9a7a2}
 .days{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.days b{font-size:18px;font-weight:600}
-.left{font-size:76px;letter-spacing:-1px}.road{height:34px;border-radius:6px;background:#0b1a26;position:relative;margin:14px 0 6px;overflow:hidden}
-.road i{position:absolute;inset:0 auto 0 0;background:#e8703a}.road::after{content:"";position:absolute;inset:15px 0;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 34px)}
+.left{font-size:92px;letter-spacing:-1px}.road{height:34px;border-radius:6px;background:#0b0c0d;position:relative;margin:14px 0 6px;overflow:hidden}
+.road i{position:absolute;inset:0 auto 0 0;background:#e5402f}.road::after{content:"";position:absolute;inset:15px 0;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 34px)}
 .mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.mac .num{font-size:24px}.mac div div{height:6px;background:#ffffff33;border-radius:3px;overflow:hidden}.mac i{display:block;height:100%;background:#fff}
 .hero select{background:#ffffff1c;border-color:#ffffff55;color:#fff}.hero option{color:#111}
-nav{padding-bottom:env(safe-area-inset-bottom);position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{background:none;border-radius:0;min-height:60px;padding:4px;color:var(--mute);border-top:3px solid transparent}nav button[aria-current=page]{color:var(--ink);border-color:var(--acc);font-weight:600}
+nav{padding-bottom:env(safe-area-inset-bottom);position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{font:600 clamp(15px,4.2vw,18px) 'Barlow Condensed','Arial Narrow',sans-serif;background:none;border-radius:0;min-height:60px;padding:4px;color:var(--mute);border-top:3px solid transparent}nav button[aria-current=page]{color:var(--ink);border-color:var(--acc);font-weight:600}
 </style>
 <div id="note" class="in mute" style="padding-top:8px;padding-bottom:8px" role="status" hidden></div>
 <main id="v-inn" hidden><div class="in"><section><h1>Trening og mat</h1><p style="margin-top:12px">Lim inn adressen fra Apps Script og logg inn. Dette gjør du bare én gang på telefonen.</p>
 <form id="lf" style="display:grid;gap:12px"><label for="lu">Adresse, slutter på /exec<input id="lu" type="url" inputmode="url" autocomplete="off" required></label><label for="lp">Passord<input id="lp" type="password" autocomplete="current-password" required></label><button class="go">Logg inn</button><p id="lm" role="status"></p></form></section></div></main>
-<main id="v-dag">
+<style>
+#v-hjem .hd{background:linear-gradient(180deg,#2a2c30,#151618);padding:18px 0 8px}#v-hjem .hd p{margin:4px 0 0}
+.gz{position:relative;max-width:420px;margin:6px auto 0}.gz svg{display:block;width:100%}.gz>div{position:absolute;inset:auto 0 16%;text-align:center}.gz .num{font-size:clamp(72px,22vw,104px)}
+.ma{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ma .num{font-size:28px}.ma small{font:500 15px Barlow,sans-serif;color:var(--mute)}.ma div div{height:10px;background:#36393e;margin-top:6px;transform:skewX(-18deg)}.ma i{display:block;height:100%}
+.nx{background:var(--acc);color:#fff;margin-top:26px;padding:18px 0}.nx .num{font-size:40px;margin:2px 0 6px}.nx p{margin:0}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wk>div{background:#1d1f22;padding:8px 0 6px;text-align:center;min-height:104px;border-top:3px solid transparent;font-size:14px}.wk>.nu{border-color:var(--red);background:#24262a}.wk b{display:block;font:600 14px 'Barlow Condensed',sans-serif;margin:5px 3px 0;padding:3px 0;border:1px solid}.wk .s{color:var(--blue)}.wk .w{color:var(--sand)}.wk .a{color:var(--mute)}.wk .ok.s{background:var(--blue)}.wk .ok.w{background:var(--sand)}.wk .ok.a{background:var(--grey)}.wk .ok{color:#111!important;border-color:transparent}.wk .no{text-decoration:line-through;opacity:.65}
+.h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}.h2 h2{margin:0}.h2 button{background:none;min-height:44px;padding:0;color:var(--mute)}
+.kp{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:6px}.kp .num{font-size:44px}.kp span{color:var(--mute);font-size:14px}
+svg.ln{display:block;width:100%;height:210px;touch-action:pan-y}svg.ln text{fill:var(--mute);font:13px Barlow,sans-serif}svg.sm{height:130px}
+.bt{position:relative}.bt .cols{height:130px}.bt .cols button{position:relative}.bt .cols i{border-radius:2px 2px 0 0;max-width:22px}.bt .cols u{position:absolute;left:8%;right:8%;height:2px;background:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px 28px}.two>*{min-width:0}.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.seg button[aria-pressed=true]{background:var(--ink);color:#151618}
+@media(min-width:900px){.in{max-width:1080px}nav div{max-width:1080px}}
+</style>
+<main id="v-hjem">
+<div class="hd"><div class="in"><div class="h2"><h1 id="h-d"></h1><button id="h-reg" style="background:var(--acc);color:#fff;padding:0 16px;font-weight:600;white-space:nowrap;flex:none">Registrer mat</button></div><p class="mute" id="h-t"></p>
+<div class="gz"><svg viewBox="0 0 300 190" id="h-g" role="img"></svg><div><div class="num" id="h-k"></div><span class="mute" id="h-kt"></span></div></div><div class="ma" id="h-m"></div></div></div>
+<div class="nx" id="h-n"></div>
+<div class="in">
+<section><div class="h2"><h2>Denne uken</h2><span id="h-ws"></span></div><div class="wk" id="h-w"></div><p class="mute" style="margin-top:8px">Fylt er gjennomført, omriss er planlagt, gjennomstreket er ikke gjennomført.</p></section>
+<section><div class="h2"><h2>Vekt mot 85 kg</h2><button data-go="prog">Mer</button></div><div class="kp" id="h-v"></div><div class="out" id="h-vo"></div><svg class="ln" id="h-vg"></svg><div class="key"><span><i style="background:var(--red)"></i>Målt</span><span><i style="background:var(--mute);height:3px;margin-bottom:4px"></i>Målkurve</span></div></section>
+<section><h2>Mat siste 14 dager</h2><div class="two"><div><div class="out" id="h-ko"></div><div class="bt"><div class="cols" id="h-kc"></div></div></div><div><div class="out" id="h-po"></div><div class="bt"><div class="cols" id="h-pc"></div></div></div></div><p class="mute" style="margin-top:8px">Hvit strek er dagens mål.</p></section>
+<section><div class="h2"><h2>Trening siste 8 uker</h2><button data-go="prog">Mer</button></div><div class="key"><span><i style="background:var(--blue)"></i>Sykkel</span><span><i style="background:var(--sand)"></i>Styrke</span><span><i style="background:var(--grey)"></i>Annet</span></div><div class="out" id="h-to"></div><div class="cols" id="h-tc"></div></section>
+</div></main>
+<main id="v-dag" hidden>
 <div class="hero"><div class="in">
 <div class="days"><button id="prev" aria-label="Forrige dag">‹</button><b id="dname"></b><button id="next" aria-label="Neste dag">›</button></div>
 <div class="num left" id="left">–</div><div id="leftt" class="mute"></div>
@@ -48,7 +70,7 @@ nav button{background:none;border-radius:0;min-height:60px;padding:4px;color:var
 </div></div>
 <div class="in">
 <section><h2>Registrer mat</h2>
-<style>.pick{display:grid;gap:10px}.pick label.file{display:grid;place-items:center;min-height:88px;border:2px dashed var(--grey);border-radius:10px;cursor:pointer;font-weight:600;text-align:center;padding:10px}.pick input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.pick label.file:focus-within{outline:3px solid var(--acc)}#thumbs{display:flex;gap:8px}#thumbs img{height:84px;border-radius:8px}
+<style>.pick{display:grid;gap:10px}.pick label.file{display:grid;place-items:center;min-height:88px;border:2px dashed var(--grey);border-radius:10px;cursor:pointer;font-weight:600;text-align:center;padding:10px}.pick input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.pick label.file:focus-within{outline:3px solid var(--acc)}#thumbs{display:flex;gap:8px}#thumbs img{height:84px;border-radius:4px}
 .it{border-top:1px solid var(--line);padding:12px 0}.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.g5 label{font-size:13px;color:var(--mute)}.g5 input{padding:6px;color:var(--ink)}.nm{display:flex;gap:8px}</style>
 <div class="pick"><label class="file" for="photo"><span id="phl">Ta bilde eller velg fra kamerarullen</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
 <div id="thumbs"></div>
@@ -72,15 +94,17 @@ nav button{background:none;border-radius:0;min-height:60px;padding:4px;color:var
 .bar{height:12px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--blue)}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:7px 6px 7px 0;border-top:1px solid var(--line)}th{color:var(--mute);font-weight:500}form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end;margin:14px 0}form.f label{font-size:14px;color:var(--mute)}form.f input,form.f select{color:var(--ink)}</style>
 <main id="v-prog" hidden><div class="in">
 <section><div class="row" style="justify-content:space-between"><h1>Progresjon</h1><select id="span" style="width:auto" aria-label="Periode"><option value="8">8 uker</option><option value="16" selected>16 uker</option><option value="26">26 uker</option></select></div></section>
-<section><h2>Vekt og kroppssammensetning</h2><div class="tiles" id="wtl"></div><p id="wtx"></p><div class="tiles" id="fat"></div><table id="fatl"></table><p class="mute" id="fatx" style="margin-top:10px"></p><form class="f" id="wf"><label for="wv">Vekt i kg<input id="wv" inputmode="decimal" required></label><label for="wb">Fettprosent (valgfritt)<input id="wb" inputmode="decimal"></label><label for="wd">Dato<input id="wd" type="date"></label><button class="go">Lagre</button></form></section>
-<section><h2>Timer per uke</h2><div class="key"><span><i style="background:var(--blue)"></i>Sykkel</span><span><i style="background:var(--acc)"></i>Styrke</span><span><i style="background:var(--grey)"></i>Annet</span></div><div class="out" id="ho"></div><div class="cols" id="hc"></div><div class="ax" id="hx"></div>
+<section><h2>Vekt og kroppssammensetning</h2><div class="tiles" id="wtl"></div><p id="wtx"></p><svg class="ln" id="p-vg"></svg><div class="tiles" id="fat" style="margin-top:14px"></div><div class="two"><div><div class="out" id="p-fo"></div><svg class="ln sm" id="p-fg"></svg></div><div><div class="out" id="p-lo"></div><svg class="ln sm" id="p-lg"></svg></div></div><details><summary>Målinger som tabell</summary><table id="fatl"></table></details><p class="mute" id="fatx" style="margin-top:10px"></p><form class="f" id="wf"><label for="wv">Vekt i kg<input id="wv" inputmode="decimal" required></label><label for="wb">Fettprosent (valgfritt)<input id="wb" inputmode="decimal"></label><label for="wd">Dato<input id="wd" type="date"></label><button class="go">Lagre</button></form></section>
+<section><h2>Makroer siste 30 dager</h2><div class="seg" id="mseg"></div><div class="out" id="mo"></div><div class="bt"><div class="cols" id="mc"></div></div><p id="food7" style="margin-top:10px"></p></section>
+<section><h2>Styrke per øvelse</h2><div class="seg" id="lseg"></div><div class="out" id="lo"></div><svg class="ln sm" id="lg"></svg><form class="f" id="lform"><label for="l-o">Øvelse<select id="l-o"></select></label><label for="l-k">Kg totalt<input id="l-k" inputmode="decimal" placeholder="0 = kroppsvekt"></label><label for="l-r">Repetisjoner<input id="l-r" inputmode="numeric" required></label><label for="l-d">Dato<input id="l-d" type="date"></label><button class="go">Lagre beste sett</button></form></section>
+<section><h2>Timer per uke</h2><div class="key"><span><i style="background:var(--blue)"></i>Sykkel</span><span><i style="background:var(--sand)"></i>Styrke</span><span><i style="background:var(--grey)"></i>Annet</span></div><div class="out" id="ho"></div><div class="cols" id="hc"></div><div class="ax" id="hx"></div>
 <h2>Kilometer på sykkel per uke</h2><div class="out" id="ko"></div><div class="cols" id="kc"></div><div class="ax" id="kx"></div>
 <details><summary>Vis som tabell</summary><table id="wt"></table></details></section>
 <section><h2>FTP og watt per kilo</h2><div class="tiles" id="ftpt"></div><p class="mute" id="ftpn"></p><table id="ftpl"></table>
 <form class="f" id="ff"><label for="fk">Type<select id="fk"><option value="t">Snittwatt, 20 min test</option><option value="f">FTP direkte</option></select></label><label for="fv">Watt<input id="fv" inputmode="decimal" required></label><label for="fd">Dato<input id="fd" type="date"></label><button class="go">Lagre</button></form><p class="mute">20-minutterstest regnes om til FTP som 95 % av snittwatt.</p></section>
 <section><h2>Planlagt mot gjennomført</h2><div id="pvd"></div></section>
 
-<section><h2>Mat siste sju dager</h2><p id="food7"></p></section>
+
 <p class="mute" style="margin-top:20px" id="attr2"></p></div></main>
 
 <main id="v-opp" hidden><div class="in">
@@ -89,7 +113,7 @@ nav button{background:none;border-radius:0;min-height:60px;padding:4px;color:var
 <section><h2>Dagsmål</h2><form id="sf"><div id="types"></div><div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0"><label for="sp">Protein (g)<input id="sp" inputmode="decimal"></label><label for="sfett">Fett (g)<input id="sfett" inputmode="decimal"></label></div><p class="mute">Karbohydrater fyller resten av kalorirammen. Trening legges ikke oppå, den er regnet inn i dagtypen.</p><p class="mute" id="taper"></p><button class="go">Lagre mål</button></form></section>
 <section><h2>Konto</h2><button id="ut">Logg ut på denne telefonen</button></section>
 </div></main>
-<nav hidden><div><button data-t="dag">I dag</button><button data-t="okter">Økter</button><button data-t="prog">Progresjon</button><button data-t="opp">Oppsett</button></div></nav>
+<nav hidden><div><button data-t="hjem">Oversikt</button><button data-t="dag">Mat</button><button data-t="okter">Økter</button><button data-t="prog">Progresjon</button><button data-t="opp">Oppsett</button></div></nav>
 <style>dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#0009}dialog label{display:block;font-size:14px;color:var(--mute);margin-top:8px}dialog input,dialog select{color:var(--ink)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#toast{position:fixed;inset:auto 16px calc(76px + env(safe-area-inset-bottom));max-width:500px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;z-index:9}#toast button{background:none;text-decoration:underline}</style>
 <dialog id="pdlg"><form id="pf"><h2 id="pt"></h2><label for="p-n">Navn<input id="p-n" required placeholder="Styrke A 45 min"></label><div class="g2"><label for="p-d">Dato<input id="p-d" type="date" required></label><label for="p-s">Type<select id="p-s"><option value="w">Styrke</option><option value="s">Sykkel</option><option value="a">Annet</option></select></label></div><label for="p-t">Innhold<textarea id="p-t" rows="4"></textarea></label><p class="mute" style="margin-top:10px">Skriv varigheten i navnet, så kan appen måle gjennomføring.</p><div class="row"><button class="go">Lagre</button><button type="button" id="px">Avbryt</button><button type="button" id="ps">Slett</button></div></form></dialog>
 <dialog id="idlg"><form id="if"><h2>Lim inn plan</h2><p>Én økt per linje: dato | navn | styrke eller sykkel | innhold. Be Claude om planen i dette formatet.</p><textarea id="i-t" rows="8" aria-label="Plan" placeholder="2027-01-18 | Styrke A 45 min | styrke | Benkpress 3 × 8"></textarea><p id="im" role="status"></p><div class="row"><button class="go">Legg inn</button><button type="button" id="ix">Avbryt</button></div></form></dialog>
@@ -105,7 +129,7 @@ const D=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D(s);d.setDate(d.getDate(
 const mon=s=>add(s,-((D(s).getDay()+6)%7)),fd=(s,o={weekday:'short',day:'numeric',month:'short'})=>D(s).toLocaleDateString('nb-NO',o);
 const hm=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' t'+(m%60?' '+m%60+' min':'')};
 const DEF={protein:182,fett:70,curve:[],taper:[],types:[{id:'ps',n:'Pendling og styrke',k:2800},{id:'pi',n:'Pendling eller intervall',k:2550},{id:'lt',n:'Langtur eller fotball',k:2700},{id:'sr',n:'Styrke eller rolig økt',k:2400},{id:'hv',n:'Hvile eller mobilitet',k:2150}]};
-let Q=[],ST={},EXEC='',TOK='',S=DEF,sReady=false,day=today(),tab='dag',meals=[],fixed=[],days={},body=[],acts=null,plan=null,gFtp=[],gW=[],sFtp=null,shown=12,draft=[],files=[],base='',db,mcp,sample,ctl,ed=null,err={},attr='',lastDay=today();
+let Q=[],ST={},EXEC='',TOK='',S=DEF,sReady=false,day=today(),tab='hjem',meals=[],fixed=[],days={},body=[],acts=null,plan=null,gFtp=[],gW=[],sFtp=null,shown=12,draft=[],files=[],base='',db,mcp,sample,ctl,ed=null,err={},attr='',lastDay=today();
 
 /* ---------- beregninger ---------- */
 const sport=t=>/ride|cycl|bik/i.test(t)?'s':/weight|strength/i.test(t)?'w':'a';
@@ -152,7 +176,7 @@ function rProg(){
  const i=Math.min(sel??n-1,n-1),mh=Math.max(1,...W.map(x=>x.s+x.w2+x.a)),mk=Math.max(1,...W.map(x=>x.km)),lab=x=>'Uke fra '+fd(x.w,{day:'numeric',month:'short'});
  if(!acts){$('hc').innerHTML=$('kc').innerHTML='';$('ho').innerHTML=$('ko').innerHTML=load('acts')}else{
  const c=(v,k,o)=>v?`<i style="height:${v/k*96}%;background:var(--${o})"></i>`:'',b=(x,j,t,h)=>`<button data-w="${j}" aria-pressed="${j===i}" aria-label="${lab(x)}: ${t}">${h}</button>`;
- $('hc').innerHTML=W.map((x,j)=>b(x,j,nf(x.s+x.w2+x.a,1)+' timer',c(x.a,mh,'grey')+c(x.w2,mh,'acc')+c(x.s,mh,'blue'))).join('');$('kc').innerHTML=W.map((x,j)=>b(x,j,nf(x.km)+' km',c(x.km,mk,'blue'))).join('');
+ $('hc').innerHTML=W.map((x,j)=>b(x,j,nf(x.s+x.w2+x.a,1)+' timer',c(x.a,mh,'grey')+c(x.w2,mh,'sand')+c(x.s,mh,'blue'))).join('');$('kc').innerHTML=W.map((x,j)=>b(x,j,nf(x.km)+' km',c(x.km,mk,'blue'))).join('');
  const x=W[i];$('ho').textContent=`${lab(x)}: ${nf(x.s+x.w2+x.a,1)} timer (sykkel ${nf(x.s,1)}, styrke ${nf(x.w2,1)}, annet ${nf(x.a,1)})`;$('ko').textContent=`${lab(x)}: ${nf(x.km)} km`;
  $('wt').innerHTML='<tr><th>Uke fra</th><th>Sykkel t</th><th>Styrke t</th><th>Km</th></tr>'+W.map(x=>`<tr><td>${fd(x.w,{day:'numeric',month:'short'})}</td><td>${nf(x.s,1)}</td><td>${nf(x.w2,1)}</td><td>${nf(x.km)}</td></tr>`).reverse().join('')}
  $('hx').innerHTML=$('kx').innerHTML=`<span>${fd(W[0].w,{day:'numeric',month:'short'})}</span><span>Denne uken</span>`;
@@ -178,7 +202,41 @@ function rOpp(){
  if(!$('sf').contains(document.activeElement)){$('types').innerHTML=S.types.map(t=>`<div class="li"><label for="k-${t.id}">${esc(t.n)}</label><input id="k-${t.id}" inputmode="numeric" style="width:100px" value="${t.k}"></div>`).join('');$('sp').value=S.protein;$('sfett').value=S.fett}
  $('taper').textContent=S.taper.length?'Nedtrapping: '+S.taper.map(t=>`−${t.minus} kcal når snittet er under ${t.under} kg`).join(', ')+`. Nå: −${cut()} kcal. Krever minst tre målinger på sju dager.`:'';
 }
-const R={dag:rDay,okter:rOkt,prog:rProg,opp:rOpp},draw=()=>R[tab]();
+const ax=(n)=>nf(n,n%1?1:0);
+function line(id,pts,o={}){const v=$(id),w=v.clientWidth,h=v.clientHeight;if(!w)return;const all=[...pts,...(o.goal||[])];if(!pts.length){v.innerHTML=`<text x="0" y="24">Ingen målinger ennå.</text>`;return}
+ const x0=all.reduce((a,b)=>a.date<b.date?a:b).date,x1=all.reduce((a,b)=>a.date>b.date?a:b).date,sp=Math.max(1,diff(x1,x0));let lo=Math.min(...all.map(p=>p.v)),hi=Math.max(...all.map(p=>p.v));const pad=Math.max((hi-lo)*.12,.5);lo-=pad;hi+=pad;
+ const X=d=>x0===x1?w/2:38+(w-50)*diff(d,x0)/sp,Y=n=>10+(h-36)*(hi-n)/(hi-lo),st=[1,2,5,10,20,50].find(q=>(hi-lo)/q<=5)||100;let g='';for(let t=Math.ceil(lo/st)*st;t<=hi;t+=st)g+=`<path d="M38 ${Y(t)}H${w}" stroke="var(--line)"/><text x="0" y="${Y(t)+4}">${ax(t)}</text>`;
+ const P=l=>l.map((p,i)=>(i?'L':'M')+X(p.date).toFixed(1)+' '+Y(p.v).toFixed(1)).join(''),fm={day:'numeric',month:'short'};
+ v.innerHTML=g+(o.goal?.length?`<path d="${P(o.goal)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 6"/>`:'')+`<path d="${P(pts)}" fill="none" stroke="var(--${o.c||'red'})" stroke-width="3" stroke-linejoin="round"/>`+(pts.length<40?pts:pts.slice(-1)).map(p=>`<circle cx="${X(p.date)}" cy="${Y(p.v)}" r="4.5" fill="var(--${o.c||'red'})" stroke="var(--bg)" stroke-width="2"/>`).join('')+`<circle class="hit" r="7" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/><text x="38" y="${h-4}">${fd(x0,fm)}</text>${x0!==x1?`<text x="${w}" y="${h-4}" text-anchor="end">${fd(x1,fm)}</text>`:''}`;
+ const say=p=>{if(o.out)$(o.out).textContent=o.txt(p)};say(pts.at(-1));v.onpointermove=v.onpointerdown=e=>{const x=e.clientX-v.getBoundingClientRect().left,p=pts.reduce((a,b)=>Math.abs(X(b.date)-x)<Math.abs(X(a.date)-x)?b:a),c=v.querySelector('.hit');c.setAttribute('cx',X(p.date));c.setAttribute('cy',Y(p.v));c.setAttribute('visibility','visible');say(p)}}
+const dagsum=d=>sumM(meals.filter(m=>m.date===d));
+const pick={};
+function bars(id,out,n,key,navn,enh,c){const T=today(),L=[];for(let i=n-1;i>=0;i--){const d=add(T,-i);L.push({d,v:dagsum(d)[key],t:target(d)[key]})}const mx=Math.max(1,...L.map(x=>Math.max(x.v,x.t)))*1.04,i=pick[id]??n-1,x=L[i];
+ $(id).innerHTML=L.map((q,j)=>`<button data-j="${j}" aria-pressed="${j===i}" aria-label="${fd(q.d)}: ${nf(q.v)} av ${nf(q.t)} ${enh}">${q.v?`<i style="height:${q.v/mx*100}%;background:var(--${c})"></i>`:''}<u style="bottom:${q.t/mx*100}%"></u></button>`).join('');
+ $(out).textContent=`${navn} ${x.d===T?'i dag':fd(x.d)}: ${x.v?nf(x.v):'ingen registrering'}${x.v?` av ${nf(x.t)} ${enh}`:''}`;$(id).onclick=e=>{const b=e.target.closest('button');if(b){pick[id]=+b.dataset.j;bars(id,out,n,key,navn,enh,c);$(id).querySelector(`[data-j="${pick[id]}"]`).focus()}}}
+function rHome(){
+ const T=today(),t=target(T),s=dagsum(T),l=Math.round(t.k-s.k),f=Math.min(1,s.k/t.k);
+ $('h-d').textContent=D(T).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());$('h-t').textContent=S.types.find(x=>x.id===t.id)?.n||'';
+ const A=(a,q)=>[150+q*Math.cos(a),150+q*Math.sin(a)].map(n=>n.toFixed(1)).join(' '),a0=Math.PI*.93,a1=Math.PI*2.07,am=a0+(a1-a0)*f,arc=(a,b)=>`M${A(a,122)}A122 122 0 ${b-a>Math.PI?1:0} 1 ${A(b,122)}`;let k='';for(let i=0;i<=40;i++){const a=a0+(a1-a0)*i/40;k+=`<path d="M${A(a,i%10?138:134)}L${A(a,146)}" stroke="${i/40<=f&&s.k?'#e5402f':'#5b5e64'}" stroke-width="${i%10?1.5:3}"/>`}
+ $('h-g').innerHTML=k+`<path d="${arc(a0,a1)}" fill="none" stroke="#36393e" stroke-width="16"/>`+(s.k?`<path d="${arc(a0,am)}" fill="none" stroke="#e5402f" stroke-width="16"/><path d="M${A(am,108)}L${A(am,146)}" stroke="#f4f2ee" stroke-width="4"/>`:'');$('h-g').setAttribute('aria-label',`${nf(s.k)} av ${nf(t.k)} kcal spist`);
+ $('h-k').textContent=nf(Math.abs(l));$('h-kt').textContent=(l<0?'kcal over ':'kcal igjen av ')+nf(t.k);
+ $('h-m').innerHTML=[['Protein',s.p,t.p,'red'],['Karbo',s.c,t.c,'sand'],['Fett',s.f,t.f,'blue']].map(([n,a,b,c])=>`<div><span class="mute">${n}</span><br><span class="num">${nf(a)}</span> <small>/ ${nf(b)} g</small><div><i style="width:${Math.min(100,b?a/b*100:0)}%;background:var(--${c})"></i></div></div>`).join('');
+ const nx=(plan||[]).find(p=>p.date>=T&&status(p)!=='Gjennomført'),dn=nx&&diff(nx.date,T);$('h-n').hidden=!nx;if(nx)$('h-n').innerHTML=`<div class="in"><p>Neste økt, ${dn===0?'i dag':dn===1?'i morgen':fd(nx.date,{weekday:'long',day:'numeric',month:'long'})}</p><div class="num">${esc(nx.name)}</div><p>${esc(nx.notat||'')}</p></div>`;
+ const m=mon(T);let done=0,tot=0;$('h-w').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=add(m,i),P=(plan||[]).filter(p=>p.date===d),X=(acts||[]).filter(a=>a.date===d&&!P.some(p=>p.sp===a.sp)&&a.min>=15),nm=q=>q==='w'?'Styrke':q==='s'?'Sykkel':'Annet';const b=P.map(p=>{const q=status(p);tot++;if(q==='Gjennomført')done++;return`<b class="${p.sp} ${q==='Gjennomført'?'ok':q==='Ikke gjennomført'?'no':''}">${nm(p.sp)}</b>`}).join('')+[...new Set(X.map(a=>a.sp))].map(q=>`<b class="${q} ok">${nm(q)}</b>`).join('');return`<div class="${d===T?'nu':''}">${fd(d,{weekday:'short'}).replace('.','')}<br>${D(d).getDate()}${b}</div>`}).join('');$('h-ws').textContent=tot?`${done} av ${tot} planlagte`:'';
+ const W=weights(),a=wAvg(),g=S.curve||[],mål=g.at(-1);$('h-v').innerHTML=a?[[nf(a.last.v,1),'kg sist målt'],...(mål?[[nf(Math.max(0,a.v-mål.v),1),'kg igjen til '+nf(mål.v)],[nf(Math.max(0,diff(mål.date,T))),'dager igjen']]:[])].map(x=>`<div><div class="num">${x[0]}</div><span>${x[1]}</span></div>`).join(''):'';
+ line('h-vg',W.filter(x=>diff(T,x.date)<150),{goal:g,out:'h-vo',txt:p=>`${fd(p.date)}: ${nf(p.v,1)} kg`});
+ bars('h-kc','h-ko',14,'k','Kalorier','kcal','sand');bars('h-pc','h-po',14,'p','Protein','g','red');
+ const w=[];for(let i=7;i>=0;i--)w.push({w:add(m,-7*i),s:0,q:0,a:0});(acts||[]).forEach(x=>{const y=w.find(z=>z.w===mon(x.date));if(y)y[x.sp==='w'?'q':x.sp]+=x.min/60});const mx=Math.max(1,...w.map(x=>x.s+x.q+x.a)),i=pick.tc??7,q=w[i];if(!acts){$('h-to').innerHTML=load('acts');$('h-tc').innerHTML='';return}
+ $('h-tc').innerHTML=w.map((x,j)=>`<button data-j="${j}" aria-pressed="${j===i}" aria-label="Uke fra ${fd(x.w)}: ${nf(x.s+x.q+x.a,1)} timer">${[['grey',x.a],['sand',x.q],['blue',x.s]].map(([c,v])=>v?`<i style="height:${v/mx*95}%;background:var(--${c})"></i>`:'').join('')}</button>`).join('');$('h-to').textContent=`Uke fra ${fd(q.w,{day:'numeric',month:'short'})}: ${nf(q.s+q.q+q.a,1)} timer (sykkel ${nf(q.s,1)}, styrke ${nf(q.q,1)})`}
+const LØFT=['Benkpress stang','Benkpress manualer','Roing','Skulderpress','Goblet squat','Hofteløft','Bicepscurl','Pull-ups','Push-ups'],MK=[['k','Kalorier','kcal','sand'],['p','Protein','g','red'],['c','Karbo','g','sand'],['f','Fett','g','blue']];let mk='k',lf=LØFT[0];$('l-o').innerHTML=LØFT.map(x=>`<option>${x}</option>`).join('');
+function rMer(){const W=weights(),B=W.filter(x=>x.fat);line('p-vg',W,{goal:S.curve,out:null});line('p-fg',B.map(x=>({date:x.date,v:x.fat})),{c:'sand',out:'p-fo',txt:p=>`Fettprosent ${fd(p.date,{day:'numeric',month:'short'})}: ${nf(p.v,1)} %`});line('p-lg',B.map(x=>({date:x.date,v:x.v*(1-x.fat/100)})),{c:'blue',out:'p-lo',txt:p=>`Fettfri masse ${fd(p.date,{day:'numeric',month:'short'})}: ${nf(p.v,1)} kg`});
+ $('mseg').innerHTML=MK.map(x=>`<button data-m="${x[0]}" aria-pressed="${x[0]===mk}">${x[1]}</button>`).join('');const q=MK.find(x=>x[0]===mk);bars('mc','mo',30,...q);
+ $('lseg').innerHTML=LØFT.map(x=>`<button data-l="${x}" aria-pressed="${x===lf}">${x}</button>`).join('');const G={};body.filter(x=>x.kind==='l'&&x.src===lf).forEach(x=>{const e=x.v?x.v*(1+num(x.fat)/30):num(x.fat);if(!G[x.date]||e>G[x.date].v)G[x.date]={date:x.date,v:e,kg:x.v,r:num(x.fat)}});const P=Object.values(G).sort((a,b)=>a.date<b.date?-1:1);$('lo').textContent=P.length?'':'Logg beste sett etter hver økt, så ser du om styrken holder seg.';line('lg',P,{out:'lo',txt:p=>`${fd(p.date)}: ${p.kg?`${ax(p.kg)} kg × ${p.r}, beregnet maks ${nf(p.v,1)} kg`:p.r+' repetisjoner'}`})}
+$('mseg').onclick=e=>{const m=e.target.dataset.m;if(m){mk=m;rMer()}};$('lseg').onclick=e=>{const m=e.target.dataset.l;if(m){lf=m;$('l-o').value=m;rMer()}};
+$('lform').onsubmit=async e=>{e.preventDefault();const reps=num($('l-r').value);if(!reps)return toast('Skriv inn antall repetisjoner.');lf=$('l-o').value;if(await save(()=>col('body').add({kind:'l',date:$('l-d').value||today(),v:num($('l-k').value),fat:reps,src:lf}))){$('l-k').value=$('l-r').value='';toast('Sett lagret')}};
+$('h-reg').onclick=()=>go('dag');document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+let rw=innerWidth;addEventListener('resize',()=>{if(rw!==innerWidth){rw=innerWidth;if(TOK)draw()}});document.fonts?.ready.then(()=>TOK&&draw());
+const R={hjem:rHome,dag:rDay,okter:rOkt,prog:()=>{rProg();rMer()},opp:rOpp},draw=()=>R[tab]();
 function go(t){tab=t;for(const k in R)$('v-'+k).hidden=k!==t;document.querySelectorAll('nav button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));draw();scrollTo(0,0)}
 
 /* ---------- lagring ---------- */
