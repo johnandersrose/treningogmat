@@ -82,6 +82,8 @@ svg.ln{display:block;width:100%;height:210px;touch-action:pan-y}svg.ln text{fill
 <div class="row"><button class="go" id="ana" style="flex:1" hidden>Analyser</button><button id="stop" hidden>Stopp</button></div>
 <div id="amsg" class="mute" role="status"></div></div>
 <div id="rev"></div></section>
+<style>.fs{border-top:1px solid var(--line);padding:14px 0}.fs .t{display:flex;gap:12px;align-items:baseline;justify-content:space-between}.fs .t b{font-size:18px;font-weight:600}.fs .num{font-size:32px;white-space:nowrap}.fs .num small{font:400 14px Barlow,sans-serif;color:var(--mute)}.fs p{margin:4px 0 6px}.fs em{font-style:normal;margin-right:12px;color:var(--mute);font-size:15px}.fs em i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.fs summary{min-height:44px;display:flex;align-items:center;color:var(--mute);cursor:pointer}.fs summary::before{content:"+";width:18px;font-size:20px}.fs details[open] summary::before{content:"–"}.fs ul,.fs ol{margin:0 0 10px;padding-left:20px}.sg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sg3 button{padding:6px;line-height:1.2;background:#2c2f34}.sg3 [aria-pressed=true]{background:var(--ink);color:#151618}</style>
+<section><h2>Hva skal jeg spise?</h2><div class="pan" style="display:grid;gap:10px"><div class="sg3" id="ftype"></div><input id="fhar" autocomplete="off" placeholder="Har hjemme (valgfritt): egg, skyr, tunfisk" aria-label="Det du har hjemme"><button class="go" id="fgo">Få tre forslag</button><div id="fmsg" class="mute" role="status" hidden></div></div><div id="fut"></div></section>
 <section><h2>Faste ting</h2><div id="quick"></div></section>
 <section><h2>Spist</h2><div id="log"></div></section>
 <section><h2>Ryggen i dag</h2><div class="row" id="back"></div><p id="backt" class="mute" style="margin-top:10px"></p></section>
@@ -114,7 +116,7 @@ svg.ln{display:block;width:100%;height:210px;touch-action:pan-y}svg.ln text{fill
 <main id="v-opp" hidden><div class="in">
 <section><h1>Oppsett</h1></section>
 <section><h2>Faste matvarer</h2><div id="fixl"></div><button class="go" id="fixn" style="margin-top:12px">Ny fast matvare</button></section>
-<section><h2>Dagsmål</h2><form id="sf"><div id="types"></div><div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0"><label for="sp">Protein (g)<input id="sp" inputmode="decimal"></label><label for="sfett">Fett (g)<input id="sfett" inputmode="decimal"></label></div><p class="mute">Karbohydrater fyller resten av kalorirammen. Trening legges ikke oppå, den er regnet inn i dagtypen.</p><p class="mute" id="taper"></p><button class="go">Lagre mål</button></form></section>
+<section><h2>Dagsmål</h2><form id="sf"><div id="types"></div><div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0"><label for="sp">Protein (g)<input id="sp" inputmode="decimal"></label><label for="sfett">Fett (g)<input id="sfett" inputmode="decimal"></label><label for="sunn" style="grid-column:1/-1">Spiser eller tåler ikke (brukes i matforslag)<input id="sunn" autocomplete="off" placeholder="For eksempel skalldyr, rosenkål"></label></div><p class="mute">Karbohydrater fyller resten av kalorirammen. Trening legges ikke oppå, den er regnet inn i dagtypen.</p><p class="mute" id="taper"></p><button class="go">Lagre mål</button></form></section>
 <section><h2>Konto</h2><button id="ut">Logg ut på denne telefonen</button></section>
 </div></main>
 <nav hidden><div><button data-t="hjem">Oversikt</button><button data-t="dag">Mat</button><button data-t="okter"><span style="letter-spacing:-.13em">Ø</span>kter</button><button data-t="prog">Progresjon</button><button data-t="opp">Oppsett</button></div></nav>
@@ -204,7 +206,7 @@ function rProg(){
 }
 function rOpp(){
  $('fixl').innerHTML=fixed.length?fixed.map(f=>`<div class="li"><span><b>${esc(f.navn)}</b><br><span class="mute">${nf(f.m)} ${esc(f.e)} · ${mt(f)}</span></span><button data-fx="${esc(f.id)}">Endre</button></div>`).join(''):'<p class="mute">Legg inn det du spiser ofte, med makroer for din vanlige porsjon.</p>';
- if(!$('sf').contains(document.activeElement)){$('types').innerHTML=S.types.map(t=>`<div class="li"><label for="k-${t.id}">${esc(t.n)}</label><input id="k-${t.id}" inputmode="numeric" style="width:100px" value="${t.k}"></div>`).join('');$('sp').value=S.protein;$('sfett').value=S.fett}
+ if(!$('sf').contains(document.activeElement)){$('types').innerHTML=S.types.map(t=>`<div class="li"><label for="k-${t.id}">${esc(t.n)}</label><input id="k-${t.id}" inputmode="numeric" style="width:100px" value="${t.k}"></div>`).join('');$('sp').value=S.protein;$('sfett').value=S.fett;$('sunn').value=S.unngaa||''}
  $('taper').textContent=S.taper.length?'Nedtrapping: '+S.taper.map(t=>`−${t.minus} kcal når snittet er under ${t.under} kg`).join(', ')+`. Nå: −${cut()} kcal. Krever minst tre målinger på sju dager.`:'';
 }
 const ax=(n)=>nf(n,n%1?1:0);
@@ -294,11 +296,22 @@ $('ana').onclick=async()=>{const t=$('desc').value.trim();if(!files.length&&!t){
  draft=(Array.isArray(r?.varer)?r.varer:[]).slice(0,25).map(v=>({...clean({navn:v.navn,m:v.mengde,e:v.enhet==='ml'?'ml':'g',kcal:v.kcal,p:v.protein,c:v.karbo,f:v.fett}),why:`Sikkerhet: ${v.sikkerhet||'ukjent'}. ${v.grunnlag||''}`}));
  $('amsg').textContent=draft.length?String(r.merknad||''):'Fant ingen mat. Prøv et tydeligere bilde eller beskriv måltidet.';rDraft()}
  catch(e){$('amsg').textContent=e.code==='cancelled'?'':(e.message||'Analysen feilet. Prøv igjen.')}finally{$('ana').disabled=false;$('stop').hidden=true}};
+/* ---------- matforslag ---------- */
+let ft=new Date().getHours()>=20?'null':'lite',fl=[],fsist=[];
+const FT=[['lite','Lite måltid'],['middag','Middag'],['null','Null tilberedning']],ftyper=()=>$('ftype').innerHTML=FT.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===ft}">${n}</button>`).join('');ftyper();
+$('ftype').onclick=e=>{const k=e.target.dataset.f;if(k){ft=k;ftyper()}};
+const fsay=m=>{$('fmsg').hidden=!m;$('fmsg').textContent=m||''};
+function rForslag(){const t=target(day),s=sumM(meals.filter(m=>m.date===day));$('fut').innerHTML=fl.map((x,i)=>{const r=Math.round(t.k-s.k-x.kcal);return`<div class="fs"><div class="t"><b>${esc(x.navn)}</b><div class="num">${nf(x.kcal)} <small>kcal</small></div></div><p>${esc(x.hvorfor)}</p><div>${mpk(x)}</div><details><summary>Varer og fremgangsmåte, ${nf(x.min)} min</summary><ul>${x.varer.map(v=>`<li>${esc(v.navn)}, ${nf(v.m)} ${esc(v.e)}</li>`).join('')}</ul>${x.steg.length?`<ol>${x.steg.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:''}</details><p class="mute">Etter dette: ${nf(Math.abs(r))} kcal ${r<0?'over målet':'igjen'}.</p><div class="row"><button class="go" data-fr="${i}">Registrer</button><button data-ff="${i}">Lagre som fast</button></div></div>`}).join('')+(fl.length?'<p class="mute">Makroene er anslag. Rett dem under Spist hvis du veier eller bytter noe.</p>':'')}
+$('fgo').onclick=async()=>{const t=target(day),l=meals.filter(m=>m.date===day),s=sumM(l),b=$('fgo');b.disabled=true;b.textContent='Lager forslag …';fsay('Dette kan ta litt tid.');
+ try{const{svar}=await api('forslag',{type:ft,har:$('fhar').value.trim(),igjen:{k:t.k-s.k,p:t.p-s.p,c:t.c-s.c,f:t.f-s.f},dagtype:S.types.find(x=>x.id===t.id)?.n,spist:l.map(m=>`${m.navn} (${nf(m.kcal)} kcal)`).join(', '),unngaa:S.unngaa||'',faste:fixed.slice(0,50).map(f=>`${f.navn}: ${f.m} ${f.e} = ${f.kcal} kcal, P${f.p} K${f.c} F${f.f}`).join('; '),sist:fsist.join(', ')},120000);
+ fl=(svar.forslag||[]).slice(0,3).map(x=>{const v=(x.varer||[]).map(q=>clean({navn:q.navn,m:q.mengde,e:q.enhet,kcal:q.kcal,p:q.protein,c:q.karbo,f:q.fett})),z=sumM(v);return{navn:String(x.navn||'Forslag').slice(0,120),hvorfor:String(x.hvorfor||''),min:num(x.minutter),varer:v,steg:(x.steg||[]).map(String),kcal:Math.round(z.k),p:z.p,c:z.c,f:z.f}}).filter(x=>x.kcal);fsist=[...fl.map(x=>x.navn),...fsist].slice(0,9);fsay(fl.length?'':'Fikk ingen forslag. Prøv igjen.');rForslag()}
+ catch(e){fsay(e.code==='ukjent'?'Matforslag krever ny Kode.gs i Apps Script.':e.message||'Det gikk ikke. Prøv igjen.')}finally{b.disabled=false;b.textContent=fl.length?'Få tre nye forslag':'Få tre forslag'}};
+$('fut').onclick=async e=>{const d=e.target.dataset,x=fl[d.fr??d.ff];if(!x)return;const o={navn:x.navn,m:1,e:'porsjon',kcal:x.kcal,p:x.p,c:x.c,f:x.f};if(d.fr!=null){e.target.disabled=true;if(await eat([o])){fl=[];rForslag();$('fgo').textContent='Få tre forslag'}else e.target.disabled=false}else if(await save(()=>col('fixed').add(clean(o))))toast('Lagret som fast matvare')};
 $('stop').onclick=()=>ctl?.abort();$('man').onclick=()=>edit('new');
 
 /* ---------- hendelser ---------- */
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');b&&go(b.dataset.t)};
-$('prev').onclick=()=>{day=add(day,-1);rDay()};$('next').onclick=()=>{day=add(day,1);rDay()};
+$('prev').onclick=()=>{day=add(day,-1);rDay();rForslag()};$('next').onclick=()=>{day=add(day,1);rDay();rForslag()};
 $('dtype').onchange=()=>setDay(day,{type:$('dtype').value});$('back').onclick=e=>{const b=e.target.dataset.b;b&&setDay(day,{back:days[day]?.back===b?'':b})};
 $('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='goFix')return edit('fix');const f=fixed.find(x=>x.id===(b.dataset.one||b.dataset.half));f&&eat([b.dataset.half?scale(f,f.m/2):f])};
 $('log').onclick=e=>{const m=meals.find(x=>x.id===e.target.closest('[data-ed]')?.dataset.ed);m&&edit('meal',m)};$('fixl').onclick=e=>{const f=fixed.find(x=>x.id===e.target.dataset.fx);f&&edit('fix',f)};$('fixn').onclick=()=>edit('fix');
@@ -316,7 +329,7 @@ $('more').onclick=()=>{shown+=20;rOkt()};$('span').onchange=()=>{sel=null;rProg(
 const addB=async(f,x)=>{if(!(x.v>0))return toast('Skriv inn et tall.');if(await save(()=>col('body').add(x))){f.reset();toast('Lagret')}};
 $('ff').onsubmit=e=>{e.preventDefault();const t=$('fk').value==='t',v=num($('fv').value);addB(e.target,{kind:'f',date:$('fd').value||today(),v:Math.round(t?v*.95:v),src:t?`Test, ${nf(v)} W i 20 min`:'Lagt inn selv'})};
 $('wf').onsubmit=e=>{e.preventDefault();addB(e.target,{kind:'w',date:$('wd').value||today(),v:num($('wv').value),fat:num($('wb').value)})};
-$('sf').onsubmit=async e=>{e.preventDefault();if(!sReady)return toast('Målene er ikke lastet ennå. Prøv igjen om litt.');const n={...JSON.parse(JSON.stringify(S)),protein:num($('sp').value)||S.protein,fett:num($('sfett').value)||S.fett,types:S.types.map(t=>({...t,k:num($('k-'+t.id).value)||t.k}))};document.activeElement?.blur();if(await save(()=>col('settings').doc('main').set(n)))toast('Målene er lagret')};
+$('sf').onsubmit=async e=>{e.preventDefault();if(!sReady)return toast('Målene er ikke lastet ennå. Prøv igjen om litt.');const n={...JSON.parse(JSON.stringify(S)),protein:num($('sp').value)||S.protein,fett:num($('sfett').value)||S.fett,unngaa:$('sunn').value.trim().slice(0,300),types:S.types.map(t=>({...t,k:num($('k-'+t.id).value)||t.k}))};document.activeElement?.blur();if(await save(()=>col('settings').doc('main').set(n)))toast('Målene er lagret')};
 document.querySelectorAll('.ref').forEach(b=>b.onclick=async()=>{b.disabled=true;await fetchAll(true);b.disabled=false});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lastDay!==today()){if(day===lastDay)day=today();lastDay=today();draw()}});
 
