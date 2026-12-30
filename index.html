@@ -406,7 +406,7 @@ const flis=(id,n,v,e,u,g)=>put2(id,`<b>${n}</b><div class="num">${v}${e?` <small
 function rHome(){
  const T=today(),t=target(T),m=mon(T);
  $('h-d').textContent=D(T).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());put2('h-he',hero(dagsum(T),t));
- const idag=(acts||[]).filter(a=>a.date===T),nx=(plan||[]).find(p=>p.date>=T&&status(p)!=='Gjennomført');$('h-ok').hidden=!idag.length&&!nx;put2('h-ok',idag.map(a=>okt(a,'h')).join('')+(nx?planrad(nx,'n'):''));
+ const idag=(acts||[]).filter(a=>a.date===T),pl=(plan||[]).filter(p=>p.date===T&&status(p)!=='Gjennomført');$('h-ok').hidden=!idag.length&&!pl.length;put2('h-ok',idag.map(a=>okt(a,'h')).join('')+pl.map(p=>planrad(p,'n')).join(''));
  let gj=0,ig=0;put2('h-w',[0,1,2,3,4,5,6].map(i=>{const d=add(m,i),P=(plan||[]).filter(p=>p.date===d),X=[...new Set((acts||[]).filter(a=>a.date===d&&!P.some(p=>p.sp===a.sp)&&a.min>=15).map(a=>a.sp))];gj+=X.length;return`<div class="${d===T?'nu':''}">${fd(d,{weekday:'short'}).replace('.','')}<b>${D(d).getDate()}</b>${X.map(q=>ik(q,'ok')).join('')}${P.map(p=>{const q=status(p);q==='Gjennomført'?gj++:d>=T&&ig++;return ik(p.sp,q==='Gjennomført'?'ok':q==='Ikke gjennomført'?'no':'')}).join('')}</div>`}).join(''));$('h-ws').textContent=`${gj} gjort · ${ig} igjen`;
  const a=wAvg(),g=S.curve||[],mål=g.at(-1),kv=kurveV(T);
  flis('f-v','Vekt',a?nf(a.last.v,1):'–',a?'kg':'',!a?'Ingen målinger':kv?`${nf(Math.abs(a.v-kv),1)} kg ${a.v>kv?'over':'under'} kurven`:mål?`${nf(Math.max(0,a.v-mål.v),1)} kg til målet`:fd(a.last.date),strek(weights().filter(x=>diff(T,x.date)<150),g));
