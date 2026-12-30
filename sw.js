@@ -1,5 +1,5 @@
 // Lagrer selve appen for bruk uten nett. Data og passord ligger aldri her.
-const C = "treningogmat-12", F = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const C = "treningogmat-13", F = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("treningogmat-") && n !== C).map(n => caches.delete(n)))).then(() => clients.claim())));
 self.addEventListener("fetch", e => {
